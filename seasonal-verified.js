@@ -1,0 +1,472 @@
+/* ==========================================
+   NUTRISMART INDIA — VERIFIED SEASONAL & REGIONAL FOODS
+   Covers all 28 Indian States and 8 Union Territories.
+   Links directly to Phase 2 foodSlugs in data/foods-verified.js.
+   Sources: ICMR-NIN IFCT 2017, ICMR-NIN Dietary Guidelines 2024,
+   National Horticulture Board (NHB) / ICAR Seasonal Crop Calendars.
+   ========================================== */
+
+"use strict";
+
+(function () {
+    const ALL_STATES = [
+        "AP","AR","AS","BR","CG","GA","GJ","HR","HP","JH","KA","KL",
+        "MP","MH","MN","ML","MZ","NL","OD","PB","RJ","SK","TN","TG",
+        "TR","UP","UK","WB","AN","CH","DH","DL","JK","LA","LD","PY"
+    ];
+
+    const STATE_REGION_META = {
+        AP: { name: "Andhra Pradesh", region: "South" },
+        AR: { name: "Arunachal Pradesh", region: "North-East" },
+        AS: { name: "Assam", region: "North-East" },
+        BR: { name: "Bihar", region: "East" },
+        CG: { name: "Chhattisgarh", region: "Central" },
+        GA: { name: "Goa", region: "West" },
+        GJ: { name: "Gujarat", region: "West" },
+        HR: { name: "Haryana", region: "North" },
+        HP: { name: "Himachal Pradesh", region: "North" },
+        JH: { name: "Jharkhand", region: "East" },
+        KA: { name: "Karnataka", region: "South" },
+        KL: { name: "Kerala", region: "South" },
+        MP: { name: "Madhya Pradesh", region: "Central" },
+        MH: { name: "Maharashtra", region: "West" },
+        MN: { name: "Manipur", region: "North-East" },
+        ML: { name: "Meghalaya", region: "North-East" },
+        MZ: { name: "Mizoram", region: "North-East" },
+        NL: { name: "Nagaland", region: "North-East" },
+        OD: { name: "Odisha", region: "East" },
+        PB: { name: "Punjab", region: "North" },
+        RJ: { name: "Rajasthan", region: "North" },
+        SK: { name: "Sikkim", region: "North-East" },
+        TN: { name: "Tamil Nadu", region: "South" },
+        TG: { name: "Telangana", region: "South" },
+        TR: { name: "Tripura", region: "North-East" },
+        UP: { name: "Uttar Pradesh", region: "North" },
+        UK: { name: "Uttarakhand", region: "North" },
+        WB: { name: "West Bengal", region: "East" },
+        AN: { name: "Andaman and Nicobar Islands", region: "Union Territory" },
+        CH: { name: "Chandigarh", region: "Union Territory" },
+        DH: { name: "Dadra and Nagar Haveli and Daman and Diu", region: "Union Territory" },
+        DL: { name: "Delhi", region: "Union Territory" },
+        JK: { name: "Jammu and Kashmir", region: "Union Territory" },
+        LA: { name: "Ladakh", region: "Union Territory" },
+        LD: { name: "Lakshadweep", region: "Union Territory" },
+        PY: { name: "Puducherry", region: "Union Territory" }
+    };
+
+    const SEASONAL_FOODS = [
+        // --- SEASONAL FRUITS ---
+        {
+            slug: "seasonal-mango-summer",
+            foodSlug: "mango-ripe",
+            name: "Mango, ripe (Regional varieties: Alphonso, Dasheri, Banganapalli, Langra, Himsagar)",
+            seasonal_group: "fruits",
+            season_label: "Summer (April – July)",
+            months: [4, 5, 6, 7],
+            regions: ["North", "South", "West", "East", "Central", "Union Territory"],
+            state_codes: ["UP", "AP", "TG", "MH", "GJ", "BR", "WB", "TN", "KA", "KL", "MP", "OD", "GA", "DL", "PY", "DH"],
+            tradition: "Prepared as fresh slices, aamras with chapati in Maharashtra/Gujarat, raw mango panna in North India, and mambazha pulissery in Kerala.",
+            local_varieties: "Alphonso (MH), Kesar (GJ), Dasheri & Langra (UP/BR), Banganapalli (AP/TG), Himsagar (WB), Imam Pasand (TN).",
+            source_ref: "NHB Horticulture Database; ICMR-NIN IFCT 2017 (E041)"
+        },
+        {
+            slug: "seasonal-watermelon-summer",
+            foodSlug: "watermelon",
+            name: "Watermelon (Summer hydrating fruit)",
+            seasonal_group: "fruits",
+            season_label: "Peak Summer (March – June)",
+            months: [3, 4, 5, 6],
+            regions: ["North", "South", "East", "West", "Central", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Eaten chilled across hot Indian plains and coastal towns during summer to restore fluid and potassium balance.",
+            local_varieties: "Dark green striped (Sugar Baby / Arka Manik).",
+            source_ref: "NHB Crop Calendar; ICMR-NIN IFCT 2017 (E063)"
+        },
+        {
+            slug: "seasonal-amla-winter",
+            foodSlug: "amla-gooseberry",
+            name: "Amla / Indian Gooseberry",
+            seasonal_group: "fruits",
+            season_label: "Winter (October – February)",
+            months: [10, 11, 12, 1, 2],
+            regions: ["North", "Central", "South", "East", "West", "Union Territory"],
+            state_codes: ["UP", "MP", "RJ", "PB", "HR", "TN", "AP", "TG", "MH", "BR", "CG", "UK", "DL", "CH"],
+            tradition: "Used fresh in winter chutneys, nellikkai thokku in Tamil Nadu, amla murabba in Uttar Pradesh, and paired with meals to enhance plant-iron absorption.",
+            local_varieties: "Banarasi, Chakaiya, NA-7 (Pratapgarh), wild forest amla.",
+            source_ref: "ICAR-CIAH; ICMR-NIN IFCT 2017 (E024)"
+        },
+        {
+            slug: "seasonal-guava-winter",
+            foodSlug: "guava-white",
+            name: "Guava (Winter & Post-Monsoon harvest)",
+            seasonal_group: "fruits",
+            season_label: "August – March (Peak Winter Nov – Feb)",
+            months: [8, 9, 10, 11, 12, 1, 2, 3],
+            regions: ["North", "East", "Central", "West", "South", "North-East", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Widely eaten fresh with a pinch of rock salt or black pepper as an affordable vitamin C and dietary fibre source.",
+            local_varieties: "Allahabad Safeda (UP), Sardar / L-49 (MH), Khaja (WB/BR), Arka Mridula (KA).",
+            source_ref: "NHB Crop Calendar; ICMR-NIN IFCT 2017 (E027)"
+        },
+        {
+            slug: "seasonal-apple-himalayan",
+            foodSlug: "apple-big",
+            name: "Himalayan Apple (Kashmir, Himachal, Uttarakhand, Arunachal)",
+            seasonal_group: "fruits",
+            season_label: "Late Monsoon – Autumn (August – November)",
+            months: [8, 9, 10, 11],
+            regions: ["North", "North-East", "Union Territory"],
+            state_codes: ["JK", "HP", "UK", "LA", "AR", "SK", "PB", "HR", "DL", "CH"],
+            tradition: "Fresh harvest from Himalayan orchards eaten whole with skin for pectin fibre across Jammu & Kashmir, Himachal Pradesh, Uttarakhand, and Arunachal Pradesh.",
+            local_varieties: "Ambri (JK), Royal Delicious (HP), Kinnaur & Harsil apples.",
+            source_ref: "NHB / APEDA; ICMR-NIN IFCT 2017 (E002)"
+        },
+        {
+            slug: "seasonal-banana-yearround",
+            foodSlug: "banana-ripe",
+            name: "Banana (Regional varieties: Robusta, Poovan, Nendran, Martaman, Elaichi)",
+            seasonal_group: "fruits",
+            season_label: "Year-Round (January – December)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "West", "East", "North", "Central", "North-East", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Served daily across temples, homes, and South/East/West coastal regions — e.g. steamed Nendran in Kerala, Poovan/Rasthali in Tamil Nadu, Martaman in West Bengal/Assam, Elaichi in Maharashtra.",
+            local_varieties: "Nendran (KL), Yelakki/Elaichi (KA/MH), Poovan (TN), Bhimkol (AS), Grand Naine.",
+            source_ref: "ICAR-NRCB; ICMR-NIN IFCT 2017 (E009)"
+        },
+        {
+            slug: "seasonal-papaya-yearround",
+            foodSlug: "papaya-ripe",
+            name: "Papaya, ripe",
+            seasonal_group: "fruits",
+            season_label: "Year-Round (Peak Feb – May & Sep – Nov)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "West", "East", "North", "Central", "North-East", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Grown in kitchen gardens and farms across India; eaten ripe at breakfast or used raw in Gujarati sambharo and Assamese/Bengali curries.",
+            local_varieties: "Pusa Delicious, Red Lady, Coorg Honey Dew.",
+            source_ref: "NHB Crop Calendar; ICMR-NIN IFCT 2017 (E049)"
+        },
+        {
+            slug: "seasonal-pomegranate",
+            foodSlug: "pomegranate",
+            name: "Pomegranate (Anar)",
+            seasonal_group: "fruits",
+            season_label: "Peak Aug – Mar (Available most of year)",
+            months: [1, 2, 3, 8, 9, 10, 11, 12],
+            regions: ["West", "South", "North", "Central", "Union Territory"],
+            state_codes: ["MH", "GJ", "KA", "AP", "TG", "RJ", "TN", "HP", "DL", "DH"],
+            tradition: "Solapur and Nashik Bhagwa pomegranates are eaten fresh as arils, added to raita, or used in dried anardana chutneys in North India.",
+            local_varieties: "Bhagwa (MH), Ganesh, Arakta, Kandhari.",
+            source_ref: "ICAR-NRCP Solapur; ICMR-NIN IFCT 2017 (E054)"
+        },
+        {
+            slug: "seasonal-mosambi-citrus",
+            foodSlug: "sweet-lime",
+            name: "Sweet Lime (Mosambi / Sathukudi)",
+            seasonal_group: "fruits",
+            season_label: "August – February (Peak Oct – Jan)",
+            months: [8, 9, 10, 11, 12, 1, 2],
+            regions: ["West", "South", "North", "Central", "Union Territory"],
+            state_codes: ["MH", "AP", "TG", "PB", "RJ", "MP", "TN", "KA", "DL", "CH"],
+            tradition: "Widely consumed fresh in Maharashtra, Telangana, Andhra Pradesh, and North India during post-monsoon and winter months for vitamin C.",
+            local_varieties: "Nucellar Mosambi (Jalna, MH), Sathukudi (AP/TN).",
+            source_ref: "ICAR-CCRI Nagpur; ICMR-NIN IFCT 2017 (E060)"
+        },
+
+        // --- SEASONAL VEGETABLES ---
+        {
+            slug: "seasonal-sarson-winter",
+            foodSlug: "mustard-leaves",
+            name: "Mustard Leaves (Sarson ka Saag / Lai Saag)",
+            seasonal_group: "vegetables",
+            season_label: "Winter (November – February)",
+            months: [11, 12, 1, 2],
+            regions: ["North", "East", "North-East", "Union Territory"],
+            state_codes: ["PB", "HR", "HP", "DL", "CH", "UP", "UK", "RJ", "BR", "WB", "AS", "AR", "MN", "SK", "JK"],
+            tradition: "Iconic Punjabi winter dish paired with makki ki roti; also cooked as mustard greens (lai saag / sorisha xak) across Assam, Manipur, Sikkim, and Bengal.",
+            local_varieties: "Desi sarson, Broad-leaf mustard (Lai patta in North-East).",
+            source_ref: "ICMR-NIN IFCT 2017 (C026); ICMR-NIN Dietary Guidelines 2024"
+        },
+        {
+            slug: "seasonal-spinach-winter",
+            foodSlug: "spinach-palak",
+            name: "Spinach (Palak)",
+            seasonal_group: "vegetables",
+            season_label: "Peak Winter (Oct – Mar); available year-round in cool pockets",
+            months: [1, 2, 3, 10, 11, 12],
+            regions: ["North", "West", "Central", "East", "South", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Cooked as palak paneer, palak dal, palong shaak in Bengal, and pasalai keerai kootu in Tamil Nadu.",
+            local_varieties: "Desi palak (Beta vulgaris var. bengalensis), All Green, Pusa Jyoti.",
+            source_ref: "ICAR-IIVR; ICMR-NIN IFCT 2017 (C035)"
+        },
+        {
+            slug: "seasonal-methi-winter",
+            foodSlug: "fenugreek-leaves",
+            name: "Fenugreek Leaves (Methi Saag)",
+            seasonal_group: "vegetables",
+            season_label: "Winter (November – March)",
+            months: [11, 12, 1, 2, 3],
+            regions: ["North", "West", "Central", "South", "Union Territory"],
+            state_codes: ["GJ", "MH", "RJ", "PB", "HR", "UP", "MP", "CG", "DL", "CH", "KA", "TN", "AP", "TG"],
+            tradition: "Kneaded into Gujarati methi thepla, cooked as aloo methi in North India, and methi pithla in Maharashtra.",
+            local_varieties: "Pusa Early Bunching, Kasuri methi (fragrant northern winter variety).",
+            source_ref: "ICAR-IIVR; ICMR-NIN IFCT 2017 (C017)"
+        },
+        {
+            slug: "seasonal-carrot-winter",
+            foodSlug: "carrot-orange",
+            name: "Carrot (Winter harvest)",
+            seasonal_group: "vegetables",
+            season_label: "Winter (November – March); Hill harvest May – Aug",
+            months: [11, 12, 1, 2, 3, 5, 6, 7, 8],
+            regions: ["North", "South", "West", "East", "Central", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Used in winter sabzis, South Indian poriyal/sambar, pickles, and salads; Nilgiris and Himachal supply summer carrots.",
+            local_varieties: "Ooty/Nilgiri orange carrot, Pusa Rudhira / Desi winter carrot.",
+            source_ref: "NHB Crop Calendar; ICMR-NIN IFCT 2017 (F002)"
+        },
+        {
+            slug: "seasonal-cauliflower-winter",
+            foodSlug: "cauliflower",
+            name: "Cauliflower (Phool Gobhi)",
+            seasonal_group: "vegetables",
+            season_label: "Winter (October – March)",
+            months: [10, 11, 12, 1, 2, 3],
+            regions: ["North", "East", "West", "Central", "South", "North-East", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Winter staple prepared as aloo gobhi, phulkopir dalna in West Bengal/Odisha, and gobhi parathas.",
+            local_varieties: "Pusa Snowball, Early Kunwari, Aghani/Poosi.",
+            source_ref: "ICAR-IIVR; ICMR-NIN IFCT 2017 (D016)"
+        },
+        {
+            slug: "seasonal-amaranth-monsoon-summer",
+            foodSlug: "amaranth-leaves",
+            name: "Amaranth Leaves (Chaulai / Thandu Keerai / Lal Saag)",
+            seasonal_group: "vegetables",
+            season_label: "Summer & Monsoon (March – October; Year-round in South/East)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "East", "North", "West", "Central", "North-East", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Cooked as cheera thoran in Kerala, masiyal in Tamil Nadu, thotakura pappu in Andhra/Telangana, and lal shaak bhaja in Bengal/Assam/Tripura.",
+            local_varieties: "Green amaranth (Arakeerai / Thandukeerai), Red amaranth (Chuvanna cheera / Lal saag).",
+            source_ref: "ICMR-NIN IFCT 2017 (C002)"
+        },
+        {
+            slug: "seasonal-drumstick-leaves",
+            foodSlug: "drumstick-leaves",
+            name: "Drumstick Leaves (Moringa / Murungai Keerai)",
+            seasonal_group: "vegetables",
+            season_label: "Year-Round (Peak Feb – Jul)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "East", "West", "Central", "Union Territory"],
+            state_codes: ["TN", "KL", "KA", "AP", "TG", "PY", "OD", "WB", "MH", "CG", "AN", "LD"],
+            tradition: "Traditional homestead super-green sautéed with grated coconut (murungai keerai poriyal), mixed into adai, or simmered in dal/sambar.",
+            local_varieties: "PKM-1, PKM-2, Jaffna & local backyard moringa.",
+            source_ref: "TNAU / ICMR-NIN IFCT 2017 (C016)"
+        },
+        {
+            slug: "seasonal-parwal-summer-monsoon",
+            foodSlug: "pointed-gourd",
+            name: "Pointed Gourd (Parwal / Potol)",
+            seasonal_group: "vegetables",
+            season_label: "Summer & Monsoon (March – September)",
+            months: [3, 4, 5, 6, 7, 8, 9],
+            regions: ["East", "North", "North-East", "Central"],
+            state_codes: ["WB", "BR", "OD", "JH", "UP", "AS", "TR", "CG", "MP"],
+            tradition: "Prized Gangetic-plain summer/monsoon gourd cooked as Bengali potol posto / doi potol, Bihari parwal bhujiya, and Odia potala kurma.",
+            local_varieties: "Swarna Rekha, Swarna Alaukik, Rajendra Parwal.",
+            source_ref: "ICAR-IIVR; ICMR-NIN IFCT 2017 (D052)"
+        },
+        {
+            slug: "seasonal-bhindi-summer-monsoon",
+            foodSlug: "okra-bhindi",
+            name: "Ladies Finger / Okra (Bhindi)",
+            seasonal_group: "vegetables",
+            season_label: "February – October (Peak Summer & Kharif)",
+            months: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+            regions: ["North", "South", "East", "West", "Central", "North-East", "Union Territory"],
+            state_codes: ALL_STATES,
+            tradition: "Everyday stir-fry (bhindi masala, vendakkai poriyal, bendakaya fry) or added to sambar and kadhi.",
+            local_varieties: "Arka Anamika, Pusa Sawani, Parbhani Kranti.",
+            source_ref: "NHB Crop Calendar; ICMR-NIN IFCT 2017 (D038)"
+        },
+        {
+            slug: "seasonal-gavar-monsoon",
+            foodSlug: "cluster-beans",
+            name: "Cluster Beans (Gavar / Kothavarangai)",
+            seasonal_group: "vegetables",
+            season_label: "Kharif / Monsoon & Autumn (July – November)",
+            months: [7, 8, 9, 10, 11],
+            regions: ["West", "North", "South", "Central", "Union Territory"],
+            state_codes: ["RJ", "GJ", "MH", "HR", "DH", "TN", "KA", "AP", "TG", "MP"],
+            tradition: "Drought-hardy kharif vegetable cooked as gavar bhaji in Maharashtra, gavar nu shaak in Gujarat/Rajasthan, and kothavarangai usili/poriyal in Tamil Nadu.",
+            local_varieties: "Pusa Navbahar, Durgapura Safed.",
+            source_ref: "ICAR-CAZRI; ICMR-NIN IFCT 2017 (D019)"
+        },
+
+        // --- TRADITIONAL REGIONAL GRAINS, PULSES & DISHES ---
+        {
+            slug: "regional-ragi-south-west",
+            foodSlug: "ragi-finger-millet",
+            name: "Finger Millet (Ragi / Nachni / Mandua)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (Kharif harvest Sep – Dec)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "West", "Central", "North", "East", "Union Territory"],
+            state_codes: ["KA", "TN", "AP", "TG", "PY", "MH", "OD", "JH", "CG", "UK", "HP", "SK"],
+            tradition: "Traditional staple as ragi mudde in Karnataka, ragi koozh/kali in Tamil Nadu, ragi ambali in Andhra/Telangana, nachni bhakri in Maharashtra, and mandua roti in Uttarakhand.",
+            local_varieties: "Indaf, GPU-28, VL Mandua.",
+            source_ref: "ICAR-IIMR; ICMR-NIN IFCT 2017 (A005)"
+        },
+        {
+            slug: "regional-bajra-west-north",
+            foodSlug: "bajra-pearl-millet",
+            name: "Pearl Millet (Bajra / Kambu)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (Kharif harvest Oct – Nov; Peak winter consumption)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["West", "North", "South", "Central", "Union Territory"],
+            state_codes: ["RJ", "GJ", "MH", "HR", "UP", "MP", "DL", "DH", "TN", "AP", "KA"],
+            tradition: "Eaten as bajre ki roti/khichda in Rajasthan, bajra rotla in Gujarat, bajri bhakri in Maharashtra, and kambu koozh in Tamil Nadu.",
+            local_varieties: "HHB-67, ICTP-8203, local desert landraces.",
+            source_ref: "ICAR-IIMR; ICMR-NIN IFCT 2017 (A002)"
+        },
+        {
+            slug: "regional-jowar-deccan",
+            foodSlug: "jowar-sorghum",
+            name: "Sorghum (Jowar / Jola / Cholam)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (Kharif & Rabi harvests)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["West", "South", "Central", "North"],
+            state_codes: ["MH", "KA", "TG", "AP", "MP", "RJ", "GJ", "TN"],
+            tradition: "Core flatbread grain of the Deccan plateau: jowar bhakri (Maharashtra), jolada rotti (North Karnataka), and jonna rotte (Telangana).",
+            local_varieties: "Maldandi (M35-1 Rabi jowar), CSH-16.",
+            source_ref: "ICAR-IIMR; ICMR-NIN IFCT 2017 (A015)"
+        },
+        {
+            slug: "regional-makki-north",
+            foodSlug: "maize-dry",
+            name: "Maize (Makki)",
+            seasonal_group: "traditional",
+            season_label: "Winter & Year-Round (Kharif harvest Sep – Nov)",
+            months: [1, 2, 10, 11, 12],
+            regions: ["North", "West", "Central", "North-East", "Union Territory"],
+            state_codes: ["PB", "HR", "HP", "JK", "LA", "UK", "CH", "DL", "UP", "RJ", "MP", "BR", "NL", "MZ"],
+            tradition: "Classic makki ki roti with sarson ka saag in Punjab/Haryana/Chandigarh, makki rotis in Himachal/J&K, and boiled/roasted corn in North-East hills.",
+            local_varieties: "Desi yellow/white flint maize.",
+            source_ref: "ICMR-NIN IFCT 2017 (A009)"
+        },
+        {
+            slug: "regional-horse-gram",
+            foodSlug: "horse-gram-whole",
+            name: "Horse Gram (Kollu / Ulavalu / Kulthi)",
+            seasonal_group: "traditional",
+            season_label: "Post-Monsoon & Winter (Oct – Mar; available year-round)",
+            months: [1, 2, 3, 10, 11, 12],
+            regions: ["South", "North", "East", "West"],
+            state_codes: ["TN", "KA", "AP", "TG", "KL", "OD", "MH", "UK", "HP", "JK"],
+            tradition: "Used in Tamil kollu rasam/sundal, Andhra ulava charu, Karnataka huruli saaru, and Uttarakhand/Himachal gahat/kulthi dal in winter.",
+            local_varieties: "Paiyur-2, CRHG-19, Himalayan Gahat.",
+            source_ref: "ICMR-NIN IFCT 2017 (B011)"
+        },
+        {
+            slug: "regional-parboiled-rice",
+            foodSlug: "rice-parboiled",
+            name: "Parboiled Rice & Red/Matta Varieties",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (Kharif & Rabi harvests)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "East", "North-East", "Union Territory"],
+            state_codes: ["KL", "TN", "WB", "OD", "BR", "JH", "AS", "TR", "MN", "AP", "TG", "AN", "PY", "LD"],
+            tradition: "Foundation of Kerala matta rice meals, Tamil puzhungal arisi, Bengali/Odia pakhala & bhaat, and North-Eastern sticky/red rice traditions.",
+            local_varieties: "Palakkadan Matta (KL), Ponni (TN), Gobindobhog/Minikit (WB), Joha (AS).",
+            source_ref: "ICAR-NRRI; ICMR-NIN IFCT 2017 (A013)"
+        },
+        {
+            slug: "regional-fresh-coconut",
+            foodSlug: "coconut-fresh",
+            name: "Fresh Coconut (Coastal & Island Staple)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (January – December)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "West", "East", "Union Territory"],
+            state_codes: ["KL", "TN", "KA", "AP", "GA", "MH", "OD", "WB", "AN", "LD", "PY", "DH"],
+            tradition: "Essential in Kerala avial & thoran, Goan fish/veg curries, Tamil coconut chutney, and Andaman/Lakshadweep island diets.",
+            local_varieties: "West Coast Tall, East Coast Tall, Chowghat Orange Dwarf.",
+            source_ref: "Coconut Development Board; ICMR-NIN IFCT 2017 (H007)"
+        },
+        {
+            slug: "regional-rohu-catla-east",
+            foodSlug: "rohu-fish",
+            name: "Rohu & Freshwater Carp (East & Riverine Staple)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (Peak post-monsoon Oct – Mar)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["East", "North-East", "North", "South"],
+            state_codes: ["WB", "OD", "BR", "JH", "AS", "TR", "MN", "MZ", "NL", "AR", "ML", "UP", "AP", "TG"],
+            tradition: "Prepared as Bengali macher jhol, Odia macha besara, Assamese masor tenga, and Andhra fish pulusu.",
+            local_varieties: "Rohu (Labeo rohita), Catla (Catla catla).",
+            source_ref: "ICAR-CIFA; ICMR-NIN IFCT 2017 (P057)"
+        },
+        {
+            slug: "regional-mackerel-coastal",
+            foodSlug: "indian-mackerel",
+            name: "Indian Mackerel (Bangda / Ayala)",
+            seasonal_group: "traditional",
+            season_label: "Peak Post-Monsoon & Winter (September – April)",
+            months: [1, 2, 3, 4, 9, 10, 11, 12],
+            regions: ["West", "South", "East", "Union Territory"],
+            state_codes: ["KL", "GA", "MH", "KA", "TN", "AP", "OD", "WB", "AN", "LD", "PY", "DH"],
+            tradition: "Affordable coastal omega-3-rich marine fish cooked as Goan bangda rechado/hishik, Kerala ayala curry, and coastal pan-fry.",
+            local_varieties: "Rastrelliger kanagurta (Indian mackerel).",
+            source_ref: "ICAR-CMFRI; ICMR-NIN IFCT 2017 (P037)"
+        },
+        {
+            slug: "regional-dhokla-poha-west",
+            foodSlug: "dhokla-steamed",
+            name: "Steamed Khaman Dhokla & Kanda Poha (Western & Central Snacks)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (January – December)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["West", "Central", "North", "Union Territory"],
+            state_codes: ["GJ", "MH", "MP", "CG", "RJ", "GA", "DH", "DL"],
+            tradition: "Steamed gram-flour dhokla in Gujarat and flattened-rice poha with peanuts and lemon in Maharashtra/Madhya Pradesh.",
+            local_varieties: "Khaman Dhokla (GJ), Indori Poha (MP), Kanda Poha (MH).",
+            source_ref: "ICMR-NIN Dietary Guidelines for Indians 2024"
+        },
+        {
+            slug: "regional-idli-sambar-south",
+            foodSlug: "idli-steamed",
+            name: "Steamed Idli & Vegetable Sambar (South Indian Fermented Tradition)",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (January – December)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["South", "West", "East", "North", "Union Territory"],
+            state_codes: ["TN", "KA", "KL", "AP", "TG", "PY", "AN", "LD", "MH"],
+            tradition: "Fermented rice-urad batter steamed oil-free and paired with toor dal vegetable sambar for complementary cereal-pulse protein and improved mineral bioavailability.",
+            local_varieties: "Kanchipuram idli, Mallige idli, Ramasseri idli.",
+            source_ref: "ICMR-NIN Dietary Guidelines for Indians 2024"
+        },
+        {
+            slug: "regional-rajma-himalayan",
+            foodSlug: "rajma-kidney-bean",
+            name: "Himalayan Rajma & Red Kidney Beans",
+            seasonal_group: "traditional",
+            season_label: "Year-Round (Kharif harvest Sep – Nov)",
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            regions: ["North", "Union Territory"],
+            state_codes: ["JK", "LA", "HP", "UK", "PB", "HR", "DL", "CH", "UP"],
+            tradition: "Prized mountain-grown rajma varieties (Bhaderwah, Chamba, Harsil) slow-simmered with tomatoes and spices and served with rice across Jammu, Ladakh, Himachal, Uttarakhand, Punjab, and Delhi.",
+            local_varieties: "Bhaderwah Rajma (JK), Chitra, Jammu Red.",
+            source_ref: "ICMR-NIN IFCT 2017 (B019)"
+        }
+    ];
+
+    window.NUTRISMART_SEASONAL_DATA = {
+        STATE_REGION_META,
+        SEASONAL_FOODS
+    };
+})();
