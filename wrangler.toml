@@ -1,0 +1,13 @@
+name = "nutrismart-api"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+
+workers_dev = true
+
+[vars]
+# Public Supabase project URL and publishable/anon key only (never place service_role here)
+SUPABASE_URL = "https://kpagifrbnzodmgszhypy.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_XLIWX6ktdjpXQDiwE5fzHA_Hrk4lTvz"
+# Comma-separated allowed origins for production CORS (e.g., "https://your-user.github.io")
+ALLOWED_ORIGINS = ""
+# Server secret; configure with: wrangler secret put GOOGLE_MAPS_API_KEY

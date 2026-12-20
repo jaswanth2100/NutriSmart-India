@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#16833B">
+    <meta name="description" content="NutriSmart India - Making Every Food Choice Count. Explore Indian foods, condition library, food comparisons, smart substitutions, and budget meal planning.">
+
+    <title>NutriSmart India | Eat Smart. Live Healthy.</title>
+
+    <!-- Fonts: Poppins + 7 scripts covering all 8 supported languages -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Website CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <h2>NutriSmart India</h2>
+        <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+    </div>
+
+    <!-- Header -->
+    <header id="site-header" class="main-header">
+
+        <a href="index.html" class="logo" aria-label="NutriSmart India Home">
+            <span class="logo-icon">🌿</span>
+            <div>
+                <h2>NutriSmart</h2>
+                <small>INDIA</small>
+            </div>
+        </a>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn"
+                type="button" aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="main-navigation" class="main-navigation" aria-label="Primary navigation">
+            <a href="index.html" data-file="index.html" data-i18n="nav_home">Home</a>
+            <a href="foods.html" data-file="foods.html" data-i18n="nav_foods">Explore Foods</a>
+            <a href="conditions.html" data-file="conditions.html" data-i18n="nav_conditions">Conditions</a>
+            <a href="compare.html" data-file="compare.html" data-i18n="nav_compare">Compare</a>
+            <a href="substitutions.html" data-file="substitutions.html" data-i18n="nav_substitutions">Substitutions</a>
+            <a href="meal-planner.html" data-file="meal-planner.html" data-i18n="nav_meal_planner">Meal Planner</a>
+            <a href="nutribot.html" data-file="nutribot.html" data-i18n="nav_nutribot">NutriBot AI</a>
+            <a href="location.html">Location</a>
+
+            <div class="nav-dropdown">
+                <button type="button" id="nav-more-btn" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">
+                    <span data-i18n="nav_more">More</span> ▾
+                </button>
+                <div id="nav-more-menu" class="nav-dropdown-menu" role="menu">
+                    <a href="index.html#nutrition-tools" data-page="nutrition-tools" data-i18n="nav_tools" role="menuitem">Nutrition Tools</a>
+                    <a href="index.html#food-diary" data-page="food-diary" data-i18n="nav_diary" role="menuitem">Food Diary</a>
+                    <a href="discover.html" data-file="discover.html" data-i18n="nav_discover" role="menuitem">Discover</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="header-actions">
+
+            <select id="language-selector" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+                <option value="te">తెలుగు</option>
+                <option value="ml">മലയാളം</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="bn">বাংলা</option>
+                <option value="mr">मराठी</option>
+            </select>
+
+            <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                🌙
+            </button>
+
+            <a href="login.html" id="header-auth-btn" class="login-btn" data-i18n="nav_login">Login</a>
+
+        </div>
+
+    </header>
+
+    <main id="app">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+
+            <div class="hero-section">
+
+                <div class="hero-content">
+                    <span class="hero-label" data-i18n="hero_label">SDG 2 • ZERO HUNGER</span>
+
+                    <h1>
+                        <span data-i18n="hero_title_1">Eat Smart.</span><br>
+                        <span data-i18n="hero_title_2">Live Healthy.</span>
+                    </h1>
+
+                    <p data-i18n="hero_desc">
+                        Make informed food choices with verified Indian nutrition data,
+                        budget-friendly meal planning, and regional food insights.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="foods.html" class="primary-btn" data-i18n="hero_cta_explore">
+                            Explore Foods
+                        </a>
+
+                        <a href="meal-planner.html" class="secondary-btn" data-i18n="hero_cta_plan">
+                            Plan Your Meals
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="hero-image-placeholder">
+                        🥗
+                        <p data-i18n="hero_badge_title">Indian Food Insights</p>
+                        <small class="hero-badge-sub" data-i18n="hero_badge_sub">28 States • 8 UTs • 8 Languages</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Location -->
+            <section class="location-section">
+
+                <div class="section-heading">
+                    <h2 data-i18n="loc_heading">Your Location</h2>
+                    <p data-i18n="loc_desc">Discover regional food and price information across all 28 Indian states and 8 Union Territories.</p>
+                </div>
+
+                <div class="location-card">
+
+                    <div class="location-inputs">
+
+                        <select id="state-selector" aria-label="Select State or Union Territory">
+                            <option value="" data-i18n="loc_select_state">Select State / UT</option>
+                        </select>
+
+                        <input
+                            type="text"
+                            id="district-input"
+                            placeholder="Enter district (optional)"
+                            data-i18n-placeholder="loc_district_ph"
+                            aria-label="District (optional)"
+                        >
+
+                        <input
+                            type="text"
+                            id="city-input"
+                            placeholder="Enter city / town / village"
+                            data-i18n-placeholder="loc_city_ph"
+                            aria-label="City, town, or village"
+                        >
+
+                    </div>
+
+                    <div class="location-actions">
+                        <button id="save-location" type="button" class="primary-btn" data-i18n="loc_save">
+                            Save Location
+                        </button>
+
+                        <button id="detect-location" type="button" class="secondary-btn">
+                            📍 <span data-i18n="loc_detect">Use Current Location</span>
+                        </button>
+
+                        <button id="clear-location" type="button" class="text-btn" data-i18n="loc_clear">
+                            Clear
+                        </button>
+                    </div>
+
+                    <p id="location-status" aria-live="polite" data-i18n="loc_status_default">
+                        Location selection is optional.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Main Features -->
+            <section class="features-section">
+
+                <div class="section-heading">
+                    <h2 data-i18n="features_heading">Explore NutriSmart</h2>
+                    <p data-i18n="features_desc">Tools for everyday Indian food choices.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <a href="foods.html" class="feature-card">
+                        <span>🥗</span>
+                        <h3 data-i18n="f1_title">Explore Foods</h3>
+                        <p data-i18n="f1_desc">Search 60+ verified Indian foods by category, state, and region.</p>
+                    </a>
+
+                    <a href="conditions.html" class="feature-card">
+                        <span>🩺</span>
+                        <h3 data-i18n="f3_title">Condition Library</h3>
+                        <p data-i18n="f3_desc">Read 30+ educational nutrition guides with foods to include and limit.</p>
+                    </a>
+
+                    <a href="compare.html" class="feature-card">
+                        <span>⚖️</span>
+                        <h3 data-i18n="f4_title">Compare Foods</h3>
+                        <p data-i18n="f4_desc">Compare two or more Indian foods across nutrients, portions, and prices.</p>
+                    </a>
+
+                    <a href="substitutions.html" class="feature-card">
+                        <span>🔄</span>
+                        <h3 data-i18n="f5_title">Smart Substitutions</h3>
+                        <p data-i18n="f5_desc">Discover healthier or budget-friendly regional food alternatives.</p>
+                    </a>
+
+                    <a href="meal-planner.html" class="feature-card">
+                        <span>🍱</span>
+                        <h3 data-i18n="f6_title">AI Budget Meal Generator</h3>
+                        <p data-i18n="f6_desc">Generate 1-day or 7-day meal plans grounded in verified data.</p>
+                    </a>
+
+                    <a href="nutribot.html" class="feature-card">
+                        <span>🤖</span>
+                        <h3 data-i18n="nutribot_card_title">NutriBot AI</h3>
+                        <p data-i18n="nutribot_card_desc">Ask questions about Indian foods, nutrients, meal planning, and healthy eating.</p>
+                    </a>
+
+                    <a href="discover.html" class="feature-card">
+                        <span>🌾</span>
+                        <h3 data-i18n="nav_discover">Seasonal &amp; Regional Explorer</h3>
+                        <p data-i18n="discover_subtitle">Discover Indian regional foods and seasonal produce.</p>
+                    </a>
+
+                    <a href="location.html" class="feature-card">
+                        <span>📍</span>
+                        <h3>Location &amp; Food Access</h3>
+                        <p>Find nearby markets, ration facilities, healthcare and essential services.</p>
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- PRESERVED EXISTING TOOLS (accessed via More menu) -->
+        <section id="nutrition-tools" class="page">
+            <div class="page-heading">
+                <h1 data-i18n="nav_tools">Nutrition Tools</h1>
+                <p data-i18n="tools_subtitle">Explore nutrition calculations and educational tools.</p>
+            </div>
+            <div id="nutrition-tools-interface"></div>
+        </section>
+
+        <section id="food-diary" class="page">
+            <div class="page-heading">
+                <h1 data-i18n="nav_diary">Food Diary &amp; Progress</h1>
+                <p data-i18n="diary_subtitle">Record your daily meals and review your intake.</p>
+            </div>
+            <div id="food-diary-interface"></div>
+        </section>
+
+        <section id="discover" class="page">
+            <div class="page-heading">
+                <h1 data-i18n="nav_discover">Seasonal &amp; Regional Explorer</h1>
+                <p data-i18n="discover_subtitle">Discover Indian regional foods and seasonal produce.</p>
+            </div>
+            <div id="discover-interface"></div>
+        </section>
+
+        <!-- Kept so Supabase email/recovery redirects to index.html also work cleanly -->
+        <section id="login" class="page">
+            <div class="page-heading">
+                <h1 data-i18n="login_title">Account &amp; Profile</h1>
+                <p data-i18n="login_desc">Sign in to save favourite foods, meal plans, and preferences.</p>
+            </div>
+            <div id="login-interface"></div>
+        </section>
+
+    </main>
+
+    <!-- Notifications -->
+    <div id="notification" class="notification"
+         role="status" aria-live="polite"></div>
+
+    <!-- Footer -->
+    <footer id="site-footer" class="main-footer">
+
+        <div class="footer-brand">
+            <h2>🌿 NutriSmart India</h2>
+            <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+            <p class="footer-slogan" data-i18n="brand_slogan">Eat Smart. Live Healthy. End Malnutrition.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="foods.html" data-i18n="nav_foods">Explore Foods</a>
+            <a href="conditions.html" data-i18n="nav_conditions">Conditions</a>
+            <a href="compare.html" data-i18n="nav_compare">Compare</a>
+            <a href="substitutions.html" data-i18n="nav_substitutions">Substitutions</a>
+            <a href="meal-planner.html" data-i18n="nav_meal_planner">Meal Planner</a>
+            <a href="discover.html" data-i18n="nav_discover">Discover</a>
+            <a href="nutribot.html" data-i18n="nav_nutribot">NutriBot AI</a>
+        </div>
+
+        <p data-i18n="footer_sdg">
+            An educational nutrition platform supporting SDG 2 – Zero Hunger.
+        </p>
+
+        <p class="disclaimer" data-i18n="footer_disclaimer">
+            Educational Notice: NutriSmart India provides nutrition education only and does not diagnose diseases, prescribe treatments, or replace professional medical advice.
+        </p>
+
+        <p class="copyright" data-i18n="footer_copy">
+            © 2026 NutriSmart India. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="config.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+</html>

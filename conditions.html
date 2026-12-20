@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16833B">
+    <meta name="description" content="Educational nutrition condition library covering 30+ nutrition-related conditions on NutriSmart India.">
+    <title>Condition Library | NutriSmart India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <h2>NutriSmart India</h2>
+        <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+    </div>
+
+    <header id="site-header" class="main-header"></header>
+
+    <main id="app">
+        <section id="conditions" class="page active">
+            <div class="page-heading">
+                <h1 data-i18n="conditions_title">Nutrition Condition Library</h1>
+                <p data-i18n="conditions_desc">Educational nutrition guides covering 30+ conditions. Informational only — never medical diagnosis or prescription.</p>
+            </div>
+            <div id="conditions-data-status" class="data-status-host" aria-live="polite"></div>
+            <div id="conditions-interface"></div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+    <footer id="site-footer" class="main-footer"></footer>
+
+    <script src="config.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="data/conditions-verified.js" defer></script>
+    <script src="conditions.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

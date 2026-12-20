@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Services | NutriSmart India</title>
+    <link rel="stylesheet" href="location.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">NutriSmart <span>India</span></a>
+    <a href="index.html" class="back-link">← Home</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">NUTRISMART INDIA</p>
+        <h1>Food Access & Nearby Services</h1>
+        <p>Discover food markets, ration facilities, healthcare and essential services around your location.</p>
+    </section>
+
+    <section class="search-card">
+        <h2>Find services near you</h2>
+
+        <label for="locationInput">Location details</label>
+        <div class="location-fields">
+            <select id="locationState" aria-label="State or Union Territory">
+                <option value="">Select state / Union Territory</option>
+            </select>
+            <input id="locationDistrict" type="text" placeholder="District">
+            <input id="locationCity" type="text" placeholder="City, town or village">
+            <input id="locationPin" type="text" inputmode="numeric" maxlength="6" placeholder="PIN code">
+        </div>
+        <div class="search-row">
+            <input id="locationInput" type="text"
+                   placeholder="Example: Pollachi, Tamil Nadu">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <button id="gpsBtn" class="gps-btn">◎ Use my current location</button>
+
+        <p id="status" role="status">Enter a location to get started.</p>
+    </section>
+
+    <section class="categories">
+        <h2>Select service categories</h2>
+
+        <div class="category-grid">
+            <label><input type="checkbox" value="food" checked> Food Access: markets & groceries</label>
+            <label><input type="checkbox" value="government"> Government Food Access: PDS & Anganwadi</label>
+            <label><input type="checkbox" value="health"> Nutrition & Healthcare: hospitals & clinics</label>
+            <label><input type="checkbox" value="fitness"> Healthy Lifestyle: gyms, yoga & parks</label>
+            <label><input type="checkbox" value="water"> Essential Service: drinking water</label>
+            <label><input type="checkbox" value="education"> Essential Service: schools & colleges</label>
+            <label><input type="checkbox" value="essential"> Essential Service: banks & public transport</label>
+        </div>
+
+        <button id="filterBtn" class="filter-btn">Find selected services</button>
+    </section>
+
+    <section class="results-section">
+        <div class="results-heading">
+            <h2>Nearby results</h2>
+            <span id="resultCount">0 places</span>
+        </div>
+
+        <div id="results" class="results-grid">
+            <div class="empty-state">
+                <span>📍</span>
+                <p>Search a location to discover nearby services.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="extra-info">
+        <h2>Explore food accessibility</h2>
+        <p>Discover regional and seasonal foods using the NutriSmart food explorer.</p>
+        <a href="discover.html" class="explore-link">Explore seasonal foods →</a>
+    </section>
+
+    <footer>
+        <p>NutriSmart India · Making Every Food Choice Count.</p>
+        <p class="note">Listings may be incomplete or outdated. Verify important details before visiting.</p>
+    </footer>
+
+</main>
+
+<script src="config.js"></script>
+<script src="location.js"></script>
+</body>
+</html>

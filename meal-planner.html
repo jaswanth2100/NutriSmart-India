@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16833B">
+    <meta name="description" content="AI Budget Meal Generator grounded in verified Indian nutrition and food price data.">
+    <title>AI Budget Meal Generator | NutriSmart India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <h2>NutriSmart India</h2>
+        <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+    </div>
+
+    <header id="site-header" class="main-header"></header>
+
+    <main id="app">
+        <section id="meal-planner" class="page active">
+            <div class="page-heading">
+                <h1 data-i18n="meal_title">AI Budget Meal Generator</h1>
+                <p data-i18n="meal_desc">Plan 1-day or 7-day meals with verified food values, budget calculations, and shopping lists.</p>
+            </div>
+            <div id="meal-planner-interface">
+                <div class="data-status loading-state" role="status">
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <span data-i18n="mp_preparing">Preparing your meal planner...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+    <footer id="site-footer" class="main-footer"></footer>
+
+    <script src="config.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="data/foods-verified.js" defer></script>
+    <script src="data/seasonal-verified.js" defer></script>
+    <script src="data/meal-templates.js" defer></script>
+    <script src="meal-planner.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

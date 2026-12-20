@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16833B">
+    <meta name="description" content="Verified Indian food nutrition composition, serving sizes, regional availability, and trusted sources on NutriSmart India.">
+    <title>Food Nutrition Details | NutriSmart India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <h2>NutriSmart India</h2>
+        <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+    </div>
+
+    <header id="site-header" class="main-header"></header>
+
+    <main id="app">
+        <section id="food-detail" class="page active">
+            <div class="page-breadcrumb">
+                <a href="foods.html" class="secondary-btn" data-i18n="food_detail_back">← Back to Explore Foods</a>
+            </div>
+
+            <div class="page-heading">
+                <h1 id="food-detail-heading" data-i18n="food_detail_title">Food Nutrition Details</h1>
+                <p data-i18n="food_detail_desc">Verified serving size, nutrient composition, regional availability, and sources.</p>
+            </div>
+
+            <div id="food-detail-interface"></div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+    <footer id="site-footer" class="main-footer"></footer>
+
+    <script src="config.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="data/foods-verified.js" defer></script>
+    <script src="foods.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

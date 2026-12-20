@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16833B">
+    <meta name="description" content="Explore 60+ verified Indian foods by category, region, state, and nutrition values on NutriSmart India.">
+    <title>Explore Indian Foods | NutriSmart India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <h2>NutriSmart India</h2>
+        <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+    </div>
+
+    <header id="site-header" class="main-header"></header>
+
+    <main id="app">
+        <section id="foods" class="page active">
+            <div class="page-heading">
+                <h1 data-i18n="foods_title">Explore Indian Foods</h1>
+                <p data-i18n="foods_desc">Search and filter Indian foods using verified nutrition composition references.</p>
+            </div>
+
+            <div class="search-section search-section-multi foods-filter-bar">
+                <input type="search" id="food-search"
+                       placeholder="Search Indian foods..."
+                       data-i18n-placeholder="foods_search_ph"
+                       aria-label="Search Indian foods">
+
+                <select id="food-category" aria-label="Filter by food category">
+                    <option value="all" data-i18n="foods_all_cats">All Categories</option>
+                    <option value="cereals-millets" data-i18n="cat_cereals_millets">Cereals and millets</option>
+                    <option value="pulses-legumes" data-i18n="cat_pulses_legumes">Pulses and legumes</option>
+                    <option value="vegetables" data-i18n="cat_vegetables">Vegetables</option>
+                    <option value="fruits" data-i18n="cat_fruits">Fruits</option>
+                    <option value="dairy" data-i18n="cat_dairy">Dairy products</option>
+                    <option value="nuts-seeds" data-i18n="cat_nuts_seeds">Nuts and seeds</option>
+                    <option value="meat-fish" data-i18n="cat_meat_fish">Meat and fish</option>
+                    <option value="traditional-dishes" data-i18n="cat_traditional_dishes">Traditional Indian dishes</option>
+                </select>
+
+                <select id="food-region" aria-label="Filter by Indian region">
+                    <option value="all" data-i18n="foods_all_regions">All Regions</option>
+                    <option value="North" data-i18n="reg_north">North India</option>
+                    <option value="South" data-i18n="reg_south">South India</option>
+                    <option value="East" data-i18n="reg_east">East India</option>
+                    <option value="West" data-i18n="reg_west">West India</option>
+                    <option value="Central" data-i18n="reg_central">Central India</option>
+                    <option value="North-East" data-i18n="reg_northeast">North-East India</option>
+                </select>
+
+                <select id="food-state" aria-label="Filter by State or UT">
+                    <option value="all" data-i18n="foods_all_states">All States / UTs</option>
+                </select>
+
+                <select id="food-diet" aria-label="Filter by dietary preference">
+                    <option value="all" data-i18n="foods_all_diets">All Diets</option>
+                    <option value="vegetarian" data-i18n="diet_vegetarian">Vegetarian</option>
+                    <option value="vegan" data-i18n="diet_vegan">Vegan</option>
+                    <option value="eggetarian" data-i18n="diet_eggetarian">Eggetarian</option>
+                    <option value="non-vegetarian" data-i18n="diet_non_vegetarian">Non-vegetarian</option>
+                </select>
+            </div>
+
+            <div class="foods-toolbar">
+                <div class="foods-toolbar-left">
+                    <span id="foods-count-badge" class="badge">0 foods</span>
+                    <span id="foods-source-badge" class="badge badge-accent"></span>
+                </div>
+                <div class="foods-toolbar-right">
+                    <button type="button" id="foods-fav-toggle" class="pill-tab" aria-pressed="false" data-i18n="foods_fav_only">
+                        ♥ Favourites Only
+                    </button>
+                    <button type="button" id="foods-reset-filters" class="text-btn" data-i18n="foods_reset_filters">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <div id="foods-data-status" class="data-status-host" aria-live="polite">
+                <div class="data-status loading-state" role="status">
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <span data-i18n="data_refreshing">Refreshing verified data...</span>
+                </div>
+            </div>
+            <div id="food-results" class="food-grid" aria-busy="true"></div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+    <footer id="site-footer" class="main-footer"></footer>
+
+    <script src="config.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="data/foods-verified.js" defer></script>
+    <script src="foods.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

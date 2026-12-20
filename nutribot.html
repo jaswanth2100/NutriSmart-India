@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16833B">
+    <meta name="description" content="NutriBot AI - Ask questions about Indian foods, nutrients, budget meal planning, and healthy eating on NutriSmart India.">
+    <title>NutriBot AI | NutriSmart India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <h2>NutriSmart India</h2>
+        <p data-i18n="brand_tagline">Making Every Food Choice Count.</p>
+    </div>
+
+    <header id="site-header" class="main-header"></header>
+
+    <main id="app">
+        <section id="nutribot" class="page active">
+            <div class="page-heading">
+                <h1 data-i18n="nutribot_title">NutriBot AI — Indian Nutrition Assistant</h1>
+                <p data-i18n="nutribot_desc">Ask questions about Indian foods, nutrients, budget-friendly meal planning, and healthy eating.</p>
+            </div>
+
+            <div class="disclaimer-banner" data-i18n="nutribot_disclaimer">
+                Educational AI Assistant: NutriBot provides general nutrition education only. It never diagnoses diseases, prescribes treatments, or invents exact nutrient values or prices.
+            </div>
+
+            <div class="card nutribot-shell">
+                <div class="nutribot-topbar">
+                    <div class="foods-toolbar-left">
+                        <span id="nutribot-status-badge" class="badge" data-i18n="nutribot_status_checking">
+                            Checking AI service...
+                        </span>
+                    </div>
+                    <button type="button" id="nutribot-clear-btn" class="secondary-btn" data-i18n="nutribot_clear_chat">
+                        Clear Chat
+                    </button>
+                </div>
+
+                <div id="nutribot-service-alert" hidden></div>
+
+                <div class="nutribot-prompts" aria-label="Suggested nutrition questions">
+                    <span class="nutribot-prompts-label" data-i18n="nutribot_try_asking">Try asking:</span>
+                    <div id="nutribot-starter-chips" class="pill-tabs"></div>
+                </div>
+
+                <div id="nutribot-messages" class="nutribot-messages" role="log" aria-live="polite"></div>
+
+                <div id="nutribot-loading" class="nutribot-loading" hidden>
+                    <span class="nutribot-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span data-i18n="nutribot_thinking">NutriBot is thinking...</span>
+                </div>
+
+                <form id="nutribot-form" class="nutribot-form">
+                    <label for="nutribot-input" class="sr-only" data-i18n="nutribot_input_label">Ask a nutrition question</label>
+                    <textarea id="nutribot-input" rows="2" maxlength="1200"
+                              placeholder="Ask about Indian foods, vitamins, protein, or budget meals..."
+                              data-i18n-placeholder="nutribot_input_ph"
+                              required></textarea>
+                    <button type="submit" id="nutribot-send-btn" class="primary-btn" data-i18n="nutribot_send">
+                        Ask NutriBot
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+    <footer id="site-footer" class="main-footer"></footer>
+
+    <script src="config.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="nutribot.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
